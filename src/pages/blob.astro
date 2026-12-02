@@ -22,14 +22,14 @@ const formatDate=(value:string)=>{if(!value)return'';const date=new Date(`${valu
     {posts.length===0
       ? <div class="blob-empty">NO BLOBS YET_</div>
       : <div class="blob-field">
-          {posts.map((post,index)=><article class="blob-window" style={`--i:${index}`} tabindex="0">
-            <div class="blob-window-bar"><span>★ {post.title||'UNTITLED'}</span><span>{formatDate(post.date)}</span></div>
+          {posts.map((post,index)=><details class="blob-window">
+            <summary class="blob-window-bar"><span>★ {post.title||'UNTITLED'}</span><span class="blob-tags">{(post.themes||[]).map(t=>`#${t}`).join(" · ")}</span><time datetime={post.date}>{formatDate(post.date)}</time></summary><div class="blob-expanded">
             {post.cover&&mediaUrl(post.cover)&&(video(post.cover)?<video class="blob-media" controls preload="metadata" src={mediaUrl(post.cover)} />:<img class="blob-media" loading="lazy" src={mediaUrl(post.cover)} alt="" />)}
             <div class="blob-window-copy">{parseBody(String(post.body||'')).map(part=>part.kind==='text'?<p>{part.value}</p>:video(part.value)?<video class="blob-media" controls preload="metadata" src={mediaUrl(part.value)} />:<img class="blob-media" loading="lazy" src={mediaUrl(part.value)} alt="" />)}</div>
             <div class="blob-gallery">{(post.media||[]).filter(v=>mediaUrl(v)&&v!==post.cover&&!parseBody(post.body||'').some(part=>part.kind==='media'&&part.value===v)).map(v=>video(v)?<video class="blob-media" controls preload="metadata" src={mediaUrl(v)} />:<img class="blob-media" loading="lazy" src={mediaUrl(v)} alt="" />)}</div>
             {(post.references||[]).some(id=>refs.some(r=>r.id===id))&&<aside class="blob-refs"><strong>REFERENCES</strong>{refs.filter(r=>post.references?.includes(r.id)).map(r=><p>{r.url&&/^https?:\/\//i.test(r.url)?<a href={r.url} target="_blank" rel="noopener noreferrer">{r.title}</a>:r.title}{[r.creator,r.year].filter(Boolean).length>0&&' · '+[r.creator,r.year].filter(Boolean).join(' · ')}</p>)}</aside>}
             {Array.isArray(post.themes)&&post.themes.length>0&&<footer>{post.themes.map(theme=><span>#{theme}</span>)}</footer>}
-          </article>)}
+          </div></details>)}
         </div>}
   </section>
   <style>
@@ -46,8 +46,18 @@ const formatDate=(value:string)=>{if(!value)return'';const date=new Date(`${valu
     .blob-refs{padding:10px 14px;border-top:1px solid var(--line);font:10px/1.5 var(--mono)}.blob-refs p{margin:5px 0}.blob-refs a{color:inherit;text-decoration:underline}
     .blob-empty{padding:48px 0;color:var(--muted);font:10px var(--mono)}
     @media(max-width:760px){.blob-shell{padding:9px}.blob-field{display:block;padding:20px 0 54px}.blob-window,.blob-window:nth-child(3n),.blob-window:nth-child(4n){width:min(92%,520px);margin:0 0 -10px;transform:none!important}.blob-window:nth-child(even){margin-left:auto}.blob-window-copy{font-size:11px}.blob-window-bar{font-size:8px}}
+   
+    .blob-shell{border:0;box-shadow:none;padding:0;min-height:0}
+    .blob-field{display:block;min-height:0;padding:16px 0 64px}
+    .blob-window,.blob-window:nth-child(n){display:block;width:100%;margin:0;transform:none!important;box-shadow:none;border:0;border-bottom:1px solid var(--line);background:transparent}
+    .blob-window-bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:baseline;gap:12px;padding:13px 8px;cursor:pointer;list-style:none;border:0;font:inherit;font-size:12px}
+    .blob-window-bar::-webkit-details-marker{display:none}
+    .blob-window-bar time{white-space:nowrap;font-size:10px}
+    .blob-tags{color:var(--muted);font-size:10px}
+    .blob-expanded{max-width:72ch;padding:12px 8px 24px}
+    .blob-window[open] .blob-window-bar{border-bottom:1px solid var(--line)}
+    .blob-window-copy{padding:12px 0;white-space:pre-wrap}
+    @media(max-width:760px){.blob-window-bar{grid-template-columns:1fr auto}.blob-tags{grid-row:2;grid-column:1/-1}.blob-window-bar time{grid-row:1;grid-column:2}}
   </style>
-  <script is:inline>
-    (()=>{let z=80;document.querySelectorAll('.blob-window').forEach(win=>win.addEventListener('pointerdown',()=>{win.style.zIndex=String(++z);}));})();
-  </script>
+  
 </BaseLayout>
