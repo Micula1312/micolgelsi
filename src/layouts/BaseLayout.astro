@@ -34,6 +34,10 @@ const loader = homeConfig.loader;
     <meta name="description" content="Micol Gelsi — artist and researcher" />
     <meta name="theme-color" content="#080808" />
     <title>{title}</title>
+  <style is:global>
+      html[data-portfolio-mode="institutional"] body[data-institutional-inner="true"] > .shell > .site-header { display: none !important; }
+      html:not([data-portfolio-mode="institutional"]) body[data-institutional-inner="true"] > .shell > .institutional-detail-sidebar { display: none !important; }
+    </style>
   </head>
   <body data-about-page={pathname === '/about' ? 'true' : undefined} data-institutional-inner={!isHome ? 'true' : undefined} data-fixed-shell={fixedShell ? 'true' : undefined} data-project-detail={projectDetail ? 'true' : undefined} data-institutional-contact={institutionalSidebar ? 'true' : undefined}>
     {isHome && loader.enabled && <section class="entry-gate" data-entry-gate data-entry-lines={JSON.stringify(loader.phrases)} data-entry-lines-it={JSON.stringify(loader.phrasesIt??loader.phrases)} data-again-label={loader.againInstruction} data-again-label-it={loader.againInstructionIt??loader.againInstruction} data-enter-label={loader.enterInstruction} data-enter-label-it={loader.enterInstructionIt??loader.enterInstruction} aria-label="Portfolio entrance">
