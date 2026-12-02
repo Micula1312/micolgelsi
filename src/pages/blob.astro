@@ -2,7 +2,17 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import postsData from '../../config/blob.json';
 
-type BlobPost={id:string;title:string;date:string;themes:string[];body:string};
+import bibliography from '../../config/bibliography.json';
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+const mediaUrl=(v:string)=>/^\/media\/blob\/[a-zA-Z0-9_.%\-]+$/.test(v)?base+v:'';
+const video=(v:string)=>/\.(mp4|webm)$/i.test(v);
+type Ref={id:string;title:string;creator?:string;year?:string;url?:string};
+const refs=bibliography as Ref[];
+const parseBody=(body:string)=>body.split(/(!\[\]\(\/media\/blob\/[a-zA-Z0-9_.%\-]+\)|<video controls src="\/media\/blob\/[a-zA-Z0-9_.%\-]+"><\/video>)/g).flatMap(part=>{
+ const match=part.match(/^!\[\]\(([^)]+)\)$/)||part.match(/^<video controls src="([^"]+)"><\/video>$/);
+ return match?[{kind:'media',value:match[1]}]:part.split(/\n{2,}/).filter(x=>x.trim()).map(value=>({kind:'text',value}));
+});
+type BlobPost={id:string;title:string;date:string;themes:string[];body:string;media?:string[];cover?:string;references?:string[]};
 const posts=(postsData as BlobPost[]).slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
 const formatDate=(value:string)=>{if(!value)return'';const date=new Date(`${value}T12:00:00`);return Number.isNaN(date.getTime())?String(value):new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric'}).format(date);};
 ---
@@ -14,7 +24,10 @@ const formatDate=(value:string)=>{if(!value)return'';const date=new Date(`${valu
       : <div class="blob-field">
           {posts.map((post,index)=><article class="blob-window" style={`--i:${index}`} tabindex="0">
             <div class="blob-window-bar"><span>★ {post.title||'UNTITLED'}</span><span>{formatDate(post.date)}</span></div>
-            <div class="blob-window-copy">{String(post.body||'').split(/\n{2,}/).map(paragraph=><p>{paragraph}</p>)}</div>
+            {post.cover&&mediaUrl(post.cover)&&(video(post.cover)?<video class="blob-media" controls preload="metadata" src={mediaUrl(post.cover)} />:<img class="blob-media" loading="lazy" src={mediaUrl(post.cover)} alt="" />)}
+            <div class="blob-window-copy">{parseBody(String(post.body||'')).map(part=>part.kind==='text'?<p>{part.value}</p>:video(part.value)?<video class="blob-media" controls preload="metadata" src={mediaUrl(part.value)} />:<img class="blob-media" loading="lazy" src={mediaUrl(part.value)} alt="" />)}</div>
+            <div class="blob-gallery">{(post.media||[]).filter(v=>mediaUrl(v)&&v!==post.cover&&!parseBody(post.body||'').some(part=>part.kind==='media'&&part.value===v)).map(v=>video(v)?<video class="blob-media" controls preload="metadata" src={mediaUrl(v)} />:<img class="blob-media" loading="lazy" src={mediaUrl(v)} alt="" />)}</div>
+            {(post.references||[]).some(id=>refs.some(r=>r.id===id))&&<aside class="blob-refs"><strong>REFERENCES</strong>{refs.filter(r=>post.references?.includes(r.id)).map(r=><p>{r.url&&/^https?:\/\//i.test(r.url)?<a href={r.url} target="_blank" rel="noopener noreferrer">{r.title}</a>:r.title}{[r.creator,r.year].filter(Boolean).length>0&&' · '+[r.creator,r.year].filter(Boolean).join(' · ')}</p>)}</aside>}
             {Array.isArray(post.themes)&&post.themes.length>0&&<footer>{post.themes.map(theme=><span>#{theme}</span>)}</footer>}
           </article>)}
         </div>}
@@ -28,6 +41,9 @@ const formatDate=(value:string)=>{if(!value)return'';const date=new Date(`${valu
     .blob-window-bar{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:7px 9px;font:700 9px/1.2 var(--mono);text-transform:uppercase}.blob-window-bar span:first-child{color:var(--signal)}
     .blob-window-copy{padding:13px 14px 16px;font-family:Georgia,'Times New Roman',serif;font-size:12px;font-style:italic;line-height:1.45;color:var(--prose-pink)}.blob-window-copy p{margin:0 0 .9em}.blob-window-copy p:last-child{margin-bottom:0}
     .blob-window footer{display:flex;gap:7px;flex-wrap:wrap;padding:7px 9px;border-top:1px solid var(--line);font:8px/1.2 var(--mono);color:var(--muted)}
+    .blob-media{display:block;width:100%;height:auto;max-height:420px;object-fit:contain}
+    .blob-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;padding:0 10px 10px}.blob-gallery:empty{display:none}
+    .blob-refs{padding:10px 14px;border-top:1px solid var(--line);font:10px/1.5 var(--mono)}.blob-refs p{margin:5px 0}.blob-refs a{color:inherit;text-decoration:underline}
     .blob-empty{padding:48px 0;color:var(--muted);font:10px var(--mono)}
     @media(max-width:760px){.blob-shell{padding:9px}.blob-field{display:block;padding:20px 0 54px}.blob-window,.blob-window:nth-child(3n),.blob-window:nth-child(4n){width:min(92%,520px);margin:0 0 -10px;transform:none!important}.blob-window:nth-child(even){margin-left:auto}.blob-window-copy{font-size:11px}.blob-window-bar{font-size:8px}}
   </style>
