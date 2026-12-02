@@ -189,19 +189,7 @@ html[data-portfolio-mode="institutional"] .institutional-sidebar .institutional-
 
 /* Institutional Helvetica system — deliberate compact typography, shared everywhere.
    This overrides older legacy font choices without changing Stellar mode. */
-html[data-portfolio-mode="institutional"] {
- --theme-font:Helvetica,Arial,sans-serif;
- --archive-padding:16px 18px 48px;
- --sidebar-width:30%;
- --sidebar-viewport-width:30vw;
- --content-viewport-width:calc(100vw - var(--sidebar-viewport-width));
- --sidebar-padding:14px 16px;
- --archive-heading-font:600 11px/1.3 var(--theme-font);
- --archive-row-padding:12px 0;
-
-
- font-family:var(--theme-font)!important;
-}
+html[data-portfolio-mode="institutional"] { font-family:var(--theme-font)!important; }
 html[data-portfolio-mode="institutional"] body,
 html[data-portfolio-mode="institutional"] body :is(h1,h2,h3,h4,p,span,a,button,input,select,textarea,label,small,li,dt,dd,strong,em,figcaption) {
  font-family:var(--theme-font)!important;
@@ -279,7 +267,7 @@ html[data-portfolio-mode="institutional"] body[data-project-detail="true"] .inst
  html[data-portfolio-mode="institutional"] body[data-project-detail="true"] .institutional-detail-sidebar {
   padding:12px!important;
  }
- html[data-portfolio-mode="institutional"]{--archive-padding:12px;}
+
  html[data-portfolio-mode="institutional"] .institutional-entry{gap:10px!important;padding:12px 0!important;}
  html[data-portfolio-mode="institutional"] .institutional-entry h2{font-size:18px!important;}
 }
