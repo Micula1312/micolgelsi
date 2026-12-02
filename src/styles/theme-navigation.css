@@ -1,0 +1,3 @@
+/* Shared navigation visibility; theme registry owns data-navigation. */
+html[data-navigation="sidebar"] .shell > .site-header { display: none; }
+html[data-navigation="header"] .institutional-detail-sidebar { display: none; }
