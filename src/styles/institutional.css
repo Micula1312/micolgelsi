@@ -59,7 +59,6 @@ html[data-portfolio-mode="institutional"] [data-portfolio-mode-toggle]{font-weig
 
 /* Editorial archive: replaces the Punk timeline only in Institutional mode. */
 .institutional-archive{display:none}
-html[data-portfolio-mode="institutional"] body:has(.institutional-archive) .site-header,
 html[data-portfolio-mode="institutional"] body:has(.institutional-archive) .work-index,
 html[data-portfolio-mode="institutional"] body:has(.institutional-archive) .web-inspector,
 html[data-portfolio-mode="institutional"] body:has(.institutional-archive) .web-inspector-backdrop{display:none!important}
@@ -562,7 +561,6 @@ html[data-portfolio-mode="institutional"] .institutional-project-layout .institu
 
 /* Institutional detail shell: same permanent index as homepage. */
 html[data-portfolio-mode="institutional"] body[data-project-detail="true"]{background:#fff!important;color:#111!important}
-html[data-portfolio-mode="institutional"] body[data-project-detail="true"] .site-header{display:none!important}
 html[data-portfolio-mode="institutional"] body[data-project-detail="true"] .shell{
  display:grid!important;grid-template-columns:minmax(240px,30%) minmax(0,1fr)!important;
  gap:0!important;width:100%!important;max-width:none!important;
@@ -575,7 +573,6 @@ html[data-portfolio-mode="institutional"] .institutional-detail-sidebar{
  background:#fff!important;color:#111!important;
  font:400 11px/1.7 "IBM Plex Mono",monospace!important;
 }
-html:not([data-portfolio-mode="institutional"]) .institutional-detail-sidebar{display:none!important}
 html[data-portfolio-mode="institutional"] .institutional-detail-sidebar :is(a,p,span,button){
  font:400 11px/1.7 "IBM Plex Mono",monospace!important;
  color:#111!important;background:none!important;border:0!important;
@@ -655,7 +652,6 @@ html[data-portfolio-mode="institutional"] .institutional-entry-info .institution
 
 /* Institutional-only classic contact; Punk postcard is untouched. */
 .institutional-contact{display:none}
-html[data-portfolio-mode="institutional"] body[data-institutional-contact="true"] .site-header,
 html[data-portfolio-mode="institutional"] body[data-institutional-contact="true"] .board{display:none!important}
 html[data-portfolio-mode="institutional"] body[data-institutional-contact="true"] .shell{display:grid!important;grid-template-columns:minmax(240px,30%) minmax(0,1fr)!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;min-height:100dvh!important}
 html[data-portfolio-mode="institutional"] body[data-institutional-contact="true"] main.page{width:100%!important;max-width:none!important;margin:0!important;padding:32px clamp(24px,5vw,80px)!important;box-sizing:border-box!important;overflow:auto!important}
