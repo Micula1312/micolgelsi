@@ -190,13 +190,17 @@ html[data-portfolio-mode="institutional"] .institutional-sidebar .institutional-
 /* Institutional Helvetica system — deliberate compact typography, shared everywhere.
    This overrides older legacy font choices without changing Stellar mode. */
 html[data-portfolio-mode="institutional"] {
- --institutional-serif:Helvetica,Arial,sans-serif;
- --institutional-display:Helvetica,Arial,sans-serif;
- font-family:Helvetica,Arial,sans-serif!important;
+ --theme-font:Helvetica,Arial,sans-serif;
+ --archive-padding:16px 18px 48px;
+ --archive-heading-font:600 11px/1.3 var(--theme-font);
+ --archive-row-padding:12px 0;
+ --institutional-serif:var(--theme-font);
+ --institutional-display:var(--theme-font);
+ font-family:var(--theme-font)!important;
 }
 html[data-portfolio-mode="institutional"] body,
 html[data-portfolio-mode="institutional"] body :is(h1,h2,h3,h4,p,span,a,button,input,select,textarea,label,small,li,dt,dd,strong,em,figcaption) {
- font-family:Helvetica,Arial,sans-serif!important;
+ font-family:var(--theme-font)!important;
 }
 html[data-portfolio-mode="institutional"] .institutional-sidebar,
 html[data-portfolio-mode="institutional"] body[data-project-detail="true"] .institutional-detail-sidebar {
@@ -205,16 +209,16 @@ html[data-portfolio-mode="institutional"] body[data-project-detail="true"] .inst
 html[data-portfolio-mode="institutional"] .institutional-sidebar .institutional-sidebar-name,
 html[data-portfolio-mode="institutional"] body[data-project-detail="true"] .institutional-detail-sidebar .institutional-sidebar-name {
  margin:12px 0 14px!important;
- font:600 13px/1.2 Helvetica,Arial,sans-serif!important;
+ font:600 13px/1.2 var(--theme-font)!important;
  letter-spacing:-.025em!important;
 }
 html[data-portfolio-mode="institutional"] .institutional-sidebar .institutional-kicker,
 html[data-portfolio-mode="institutional"] .institutional-sidebar .institutional-sidebar-foot {
- font:400 10px/1.3 Helvetica,Arial,sans-serif!important;
+ font:400 10px/1.3 var(--theme-font)!important;
  letter-spacing:.035em!important;
 }
 html[data-portfolio-mode="institutional"] .institutional-sidebar .institutional-intro {
- font:400 12px/1.4 Helvetica,Arial,sans-serif!important;
+ font:400 12px/1.4 var(--theme-font)!important;
  letter-spacing:-.005em!important;
 }
 html[data-portfolio-mode="institutional"] .institutional-sidebar .institutional-sidebar-nav,
@@ -223,55 +227,55 @@ html[data-portfolio-mode="institutional"] body[data-project-detail="true"] .inst
 }
 html[data-portfolio-mode="institutional"] .institutional-sidebar .institutional-sidebar-nav :is(a,button),
 html[data-portfolio-mode="institutional"] body[data-project-detail="true"] .institutional-detail-sidebar .institutional-sidebar-nav :is(a,button) {
- font:500 12px/1.35 Helvetica,Arial,sans-serif!important;
+ font:500 12px/1.35 var(--theme-font)!important;
  letter-spacing:-.01em!important;
 }
 html[data-portfolio-mode="institutional"] .institutional-main {
- padding:16px 18px 48px!important;
+ padding:var(--archive-padding)!important;
 }
 html[data-portfolio-mode="institutional"] .institutional-main-heading {
  margin-bottom:10px!important;padding-bottom:8px!important;
- font:600 11px/1.3 Helvetica,Arial,sans-serif!important;
+ font:var(--archive-heading-font)!important;
  letter-spacing:.04em!important;
 }
 html[data-portfolio-mode="institutional"] .institutional-entry {
- padding:12px 0!important;gap:14px!important;
+ padding:var(--archive-row-padding)!important;gap:14px!important;
 }
 html[data-portfolio-mode="institutional"] .institutional-entry-info {
  gap:5px!important;
 }
 html[data-portfolio-mode="institutional"] .institutional-entry h2 {
- font:600 clamp(17px,1.65vw,24px)/1.1 Helvetica,Arial,sans-serif!important;
+ font:600 clamp(17px,1.65vw,24px)/1.1 var(--theme-font)!important;
  letter-spacing:-.035em!important;margin:0!important;
 }
 html[data-portfolio-mode="institutional"] .institutional-entry-info>p {
- font:400 12px/1.4 Helvetica,Arial,sans-serif!important;
+ font:400 12px/1.4 var(--theme-font)!important;
  margin:2px 0 8px!important;
 }
 html[data-portfolio-mode="institutional"] .institutional-entry-number,
 html[data-portfolio-mode="institutional"] .institutional-entry-meta {
- font:400 10px/1.35 Helvetica,Arial,sans-serif!important;
+ font:400 10px/1.35 var(--theme-font)!important;
  letter-spacing:.02em!important;
 }
 html[data-portfolio-mode="institutional"] .institutional-with-badge {
  display:inline-flex;align-items:center;width:max-content;max-width:100%;
  padding:2px 6px;border:1px solid currentColor;border-radius:999px;
- font:500 10px/1.25 Helvetica,Arial,sans-serif!important;
+ font:500 10px/1.25 var(--theme-font)!important;
  letter-spacing:0!important;text-transform:none!important;
  white-space:normal;color:inherit;
 }
 html[data-portfolio-mode="institutional"] body[data-project-detail="true"] .institutional-project-info :is(h1,h2) {
- font:600 17px/1.2 Helvetica,Arial,sans-serif!important;letter-spacing:-.025em!important;
+ font:600 17px/1.2 var(--theme-font)!important;letter-spacing:-.025em!important;
 }
 html[data-portfolio-mode="institutional"] body[data-project-detail="true"] .institutional-project-info :is(p,li) {
- font:400 12px/1.5 Helvetica,Arial,sans-serif!important;
+ font:400 12px/1.5 var(--theme-font)!important;
 }
 @media(max-width:768px){
  html[data-portfolio-mode="institutional"] .institutional-sidebar,
  html[data-portfolio-mode="institutional"] body[data-project-detail="true"] .institutional-detail-sidebar {
   padding:12px!important;
  }
- html[data-portfolio-mode="institutional"] .institutional-main{padding:12px!important;}
+ html[data-portfolio-mode="institutional"]{--archive-padding:12px;}
  html[data-portfolio-mode="institutional"] .institutional-entry{gap:10px!important;padding:12px 0!important;}
  html[data-portfolio-mode="institutional"] .institutional-entry h2{font-size:18px!important;}
 }
