@@ -34,12 +34,12 @@ const formatDate=(value:string)=>{if(!value)return'';const date=new Date(`${valu
   </section>
 </BaseLayout>
 <style>
-.blob-shell{width:100%;min-width:0;padding:24px 28px 70px;box-sizing:border-box}
-.blob-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px;font:inherit}
+.blob-shell{width:100%;min-width:0;padding:var(--archive-padding,24px 28px 70px);box-sizing:border-box}
+.blob-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px;font:var(--archive-heading-font,inherit)}
 .blob-head h1{font:inherit;color:inherit;margin:0}
 .journal-list{display:flex;flex-direction:column;gap:0;width:100%;padding:12px 0 48px}
 .journal-entry{display:block;width:100%;margin:0;padding:0;border:0;border-bottom:1px solid var(--line);background:transparent}
-.journal-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:12px 0;cursor:pointer;list-style:none;font:inherit}
+.journal-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:var(--archive-row-padding,12px 0);cursor:pointer;list-style:none;font:inherit}
 .journal-row::-webkit-details-marker{display:none}
 .journal-row time{white-space:nowrap;font-size:.85em}
 .journal-row:hover{color:var(--signal)}
@@ -51,5 +51,5 @@ const formatDate=(value:string)=>{if(!value)return'';const date=new Date(`${valu
 .blob-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.blob-gallery:empty{display:none}
 .blob-refs{padding:12px 0;border-top:1px solid var(--line);font-size:.9em}
 .journal-entry footer{display:flex;gap:8px;flex-wrap:wrap;font-size:.85em}
-@media(max-width:760px){.blob-shell{padding:18px 16px 70px}.journal-row{grid-template-columns:1fr auto}.blob-tags{grid-row:2;grid-column:1/-1}.journal-row time{grid-row:1;grid-column:2}}
+@media(max-width:760px){.blob-shell{padding:var(--archive-padding,18px 16px 70px)}.journal-row{grid-template-columns:1fr auto}.blob-tags{grid-row:2;grid-column:1/-1}.journal-row time{grid-row:1;grid-column:2}}
 </style>
