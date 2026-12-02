@@ -1,11 +1,5 @@
 /* Institutional reading mode. Punk remains the unmodified default. */
-html[data-portfolio-mode="institutional"]{
-  --bg:#faf9f6!important;--fg:#22211f!important;--muted:#696761!important;
-  --line:#d7d3cc!important;--signal:#292825!important;
-  
-  
-  color-scheme:light;background:var(--bg)!important;color:var(--fg)!important;
-}
+
 html[data-portfolio-mode="institutional"] body{background:var(--bg)!important;color:var(--fg)!important;font-family:var(--theme-font)!important;font-size:16px;line-height:1.65}
 html[data-portfolio-mode="institutional"] .shell{max-width:1480px}
 html[data-portfolio-mode="institutional"] .site-header{border-color:var(--line);padding-top:24px;padding-bottom:32px}
@@ -97,11 +91,7 @@ html[data-portfolio-mode="institutional"] .institutional-entry:hover h2{text-dec
 
 /* Institutional v2: strict white, terminal typography, zero visual effects. */
 
-html[data-portfolio-mode="institutional"]{
- --bg:#fff!important;--fg:#111!important;--muted:#666!important;--line:#dedede!important;
- --signal:#111!important;
- background:#fff!important;color:#111!important;
-}
+
 html[data-portfolio-mode="institutional"] body,
 html[data-portfolio-mode="institutional"] .institutional-entry-info>p,
 html[data-portfolio-mode="institutional"] .institutional-intro,
@@ -1149,11 +1139,7 @@ html[data-portfolio-mode="institutional"] body[data-project-detail="true"] :is(.
 
 
 /* Terminal monochrome skin — Institutional only; uniform background, no hover bands. */
-html[data-portfolio-mode="institutional"]{
- --bg:#111111!important;--fg:#e8e8e8!important;--muted:#929292!important;
- --line:#393939!important;--signal:#f5f5f5!important;
- color-scheme:dark!important;background:#111!important;color:var(--fg)!important;
-}
+
 html[data-portfolio-mode="institutional"] :is(body,body[data-project-detail="true"],.institutional-main,.institutional-sidebar,.institutional-detail-sidebar,.institutional-project-info,.institutional-project-media,.institutional-archive,.institutional-contact,.institutional-search-panel,.system-controls,.bio-popup,.web-inspector){
  background:#111!important;color:var(--fg)!important;
 }
@@ -1394,7 +1380,8 @@ html[data-portfolio-mode="institutional"] body[data-project-detail="true"] .inst
    Detail-only overrides do not affect galleries, sizing, or Punk. */
 html[data-portfolio-mode="institutional"]{
  --bg:#f7f7f5!important;--fg:#171717!important;--muted:#686868!important;--line:#c8c8c6!important;
- color-scheme:light!important;background:#f7f7f5!important;color:#171717!important;
+ --signal:#f5f5f5!important;
+ color-scheme:light!important;background:var(--bg)!important;color:var(--fg)!important;
 }
 html[data-portfolio-mode="institutional"] body{background:var(--bg)!important;color:var(--fg)!important}
 html[data-portfolio-mode="institutional"] body[data-project-detail="true"] :is(
