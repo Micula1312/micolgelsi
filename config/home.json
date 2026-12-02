@@ -33,7 +33,21 @@
       "description": ""
     },
     "lab": {
-      "description": ""
+      "description": "",
+      "title": "LAB — Self-developed tools & technologies",
+      "titleIt": "LAB — Strumenti e tecnologie autoprodotti",
+      "intro": [
+        "An ongoing laboratory for technological self-construction. Custom software, experimental interfaces and autonomous digital systems developed in response to creative, spatial and operational needs.",
+        "Rooted in my background in architecture, software development and multimedia arts, this practice extends the concept of self-construction from physical to digital environments.",
+        "Rather than adapting my practice to existing software, I explore the possibility of designing and developing my own instruments of production, integrating creative coding, AI-assisted development and experimental technologies.",
+        "From designing outputs to designing the systems that generate them."
+      ],
+      "introIt": [
+        "Un laboratorio in continua evoluzione dedicato all’autocostruzione tecnologica. Software personalizzati, interfacce sperimentali e sistemi digitali autonomi sviluppati in risposta a esigenze creative, spaziali e operative.",
+        "Radicata nella mia formazione in architettura, sviluppo software e arti multimediali, questa pratica estende il concetto di autocostruzione dagli ambienti fisici a quelli digitali.",
+        "Piuttosto che adattare la mia pratica ai software esistenti, esploro la possibilità di progettare e sviluppare i miei strumenti di produzione, integrando creative coding, sviluppo assistito dall’AI e tecnologie sperimentali.",
+        "Dalla progettazione degli output alla progettazione dei sistemi che li generano."
+      ]
     },
     "graphics": {
       "description": ""
