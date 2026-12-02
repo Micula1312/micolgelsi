@@ -1378,11 +1378,7 @@ html[data-portfolio-mode="institutional"] body[data-project-detail="true"] .inst
 
 /* One appearance per portfolio mode: Institutional = light, Punk = dark.
    Detail-only overrides do not affect galleries, sizing, or Punk. */
-html[data-portfolio-mode="institutional"]{
- --bg:#f7f7f5!important;--fg:#171717!important;--muted:#686868!important;--line:#c8c8c6!important;
- --signal:#f5f5f5!important;
- color-scheme:light!important;background:var(--bg)!important;color:var(--fg)!important;
-}
+html[data-portfolio-mode="institutional"]{color-scheme:light!important;background:var(--bg)!important;color:var(--fg)!important;}
 html[data-portfolio-mode="institutional"] body{background:var(--bg)!important;color:var(--fg)!important}
 html[data-portfolio-mode="institutional"] body[data-project-detail="true"] :is(
  .shell,main.page,.institutional-project-layout,.institutional-project-info,
