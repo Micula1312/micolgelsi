@@ -1,14 +1,7 @@
 /* Minimal hacker / programmer layer.
    The portfolio remains monochrome; fluorescent green is a system signal, never decoration. */
 
-:root {
-  --signal: #39ff14;
-  --signal-soft: rgba(57, 255, 20, .16);
-  --signal-faint: rgba(57, 255, 20, .08);
-  --theme-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --mono: var(--theme-font);
-  --prose-pink: #ff2bbd;
-}
+
 
 ::selection { background: var(--signal); color: #000; }
 
