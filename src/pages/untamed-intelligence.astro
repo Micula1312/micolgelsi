@@ -8,10 +8,23 @@ const call = {
   deadline: '2026-12-11T23:59:00+01:00',
 };
 const callOpen = Date.now() <= Date.parse(call.deadline);
+const previousProjects = [
+  {
+    slug: 'archive-of-the-untamed',
+    title: 'Archive of the Untamed',
+    cover: 'moments/sottopontos/IMG_8132.webp',
+  },
+  {
+    slug: 'the-archive-is-alive',
+    title: 'The Archive Is Alive!',
+    cover: 'media/119.webp',
+  },
+];
 const sections = [
   ['concept', 'RESEARCH QUESTION'],
   ['democracy', 'DISOBEDIENCE'],
   ['zones', 'UNTAMED ZONES'],
+  ['previous', 'PREVIOUS PROJECTS'],
   ['method', 'FIELDWORK'],
   ['archive', 'LIVING ARCHIVE'],
   ['collaboration', 'COLLABORATION'],
@@ -80,8 +93,33 @@ const sections = [
       </div>
     </section>
 
+    <section id="previous" class="hyper-section hyper-previous">
+      <span class="hyper-index">04 / PREVIOUS PROJECTS</span>
+      <div>
+        <h2>Situated ecologies / <em>living archives.</em></h2>
+        <p><cite>Archive of the Untamed</cite> grew out of research on spontaneous urban ecologies and struggles over access to shared space, beginning with Prati di Caprara in Bologna. <cite>Soft Data Foraging</cite>, a field activity developed in the Montagnola, is a precedent for gathering observations through walks and encounters.</p>
+        <p><cite>The Archive Is Alive!</cite> extends this research into a spatial and public form. It informs the question of how an archive can change over time through encounters, contributions and temporary manifestations.</p>
+        <div class="hyper-previous-links">
+          {previousProjects.map((project, index) => (
+            <a class="hyper-project-card" href={base + 'projects/' + project.slug + '/'}>
+              <div class="hyper-project-cover">
+                <img src={base + 'media/artistic/' + project.slug + '/' + project.cover} alt="" loading="lazy" />
+                <span class="hyper-cover-cross" aria-hidden="true">✳</span>
+                <span class="hyper-cover-index" aria-hidden="true">FIG. 00{index + 1} / PROJECT ARCHIVE</span>
+              </div>
+              <div class="hyper-project-caption">
+                <span>0{index + 1} / PREVIOUS RESEARCH</span>
+                <strong>{project.title.toUpperCase()}</strong>
+                <span aria-hidden="true">↗</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
     <section id="method" class="hyper-section">
-      <span class="hyper-index">04 / FIELDWORK</span>
+      <span class="hyper-index">05 / FIELDWORK</span>
       <div>
         <h2>Return / <em>at different times.</em></h2>
         <p>In Belgrade, I would begin by identifying a site with a local field practitioner and people who know it through everyday use. I would return at different times of year and follow a small set of changes together. If a patch is cleared, for example, what happens to soil moisture and plant regrowth, and how do the paths and practices of care around it change? The field practitioner and scientific collaborator would help determine which ecological relationships are useful to observe and how to interpret them.</p>
@@ -91,7 +129,7 @@ const sections = [
     </section>
 
     <section id="archive" class="hyper-section">
-      <span class="hyper-index">05 / LIVING ARCHIVE</span>
+      <span class="hyper-index">06 / LIVING ARCHIVE</span>
       <div>
         <h2>Inputs, outputs / <em>and returns.</em></h2>
         <p>Building on <a href={base + 'projects/archive-of-the-untamed/'}>Archive of the Untamed</a> and <a href={base + 'projects/the-archive-is-alive/'}>The Archive Is Alive</a>, I want to develop a web platform that changes as new field observations, accounts and environmental traces enter it. Emerging connections can send the research back to a place, a person or a question.</p>
@@ -105,7 +143,7 @@ const sections = [
     </section>
 
     <section id="collaboration" class="hyper-section">
-      <span class="hyper-index">06 / ARTISTIC COLLABORATION</span>
+      <span class="hyper-index">07 / ARTISTIC COLLABORATION</span>
       <div>
         <h2>Inactual / <em>publishing.</em></h2>
         <div class="hyper-server-study">
@@ -119,7 +157,7 @@ const sections = [
     </section>
 
     <section id="residency" class="hyper-section">
-      <span class="hyper-index">07 / EHIN RESIDENCY</span>
+      <span class="hyper-index">08 / EHIN RESIDENCY</span>
       <div>
         <h2>Belgrade / <em>working rhythm.</em></h2>
         <div class="hyper-genealogy">
@@ -137,7 +175,7 @@ const sections = [
     </section>
 
     <section id="bibliography" class="hyper-section">
-      <span class="hyper-index">08 / BIBLIOGRAPHY</span>
+      <span class="hyper-index">09 / BIBLIOGRAPHY</span>
       <div>
         <h2>Working / <em>bibliography.</em></h2>
         <div class="hyper-genealogy">
