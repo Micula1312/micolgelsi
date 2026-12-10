@@ -4,6 +4,7 @@ import '../styles/research-atlas.css';
 import hyperNotes from '../data/hyperarchive-notes.json';
 import fs from 'node:fs';
 import path from 'node:path';
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '') + '/';
 const mediaRoot=path.join(process.cwd(),'public','media','artistic');
 function projectCover(slug){
   const dir=path.join(mediaRoot,slug);
@@ -27,11 +28,10 @@ function projectCover(slug){
     ||files.find(x=>/^(cover|poster|thumbnail|hero)([._-]|$)/i.test(x.split('/').at(-1)))
     ||files.find(x=>/^(avatar)([._-]|$)/i.test(x.split('/').at(-1)))
     ||files[0];
-  return selected?import.meta.env.BASE_URL+'media/artistic/'+slug+'/'+selected.split('/').map(encodeURIComponent).join('/'):null;
+  return selected?base+'media/artistic/'+slug+'/'+selected.split('/').map(encodeURIComponent).join('/'):null;
 }
 const untamedCover=projectCover('archive-of-the-untamed');
 const aliveCover=projectCover('the-archive-is-alive');
-const base = import.meta.env.BASE_URL;
 // Add future calls here; the atlas remains a single canonical page.
 const applications = [
   { programme: 'EMAP', type: 'ARTIST RESIDENCY', year: '2027', status: 'ongoing', label: 'APPLICATION ONGOING', url: null },

@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/research-atlas.css';
 
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '') + '/';
 const call = {
   url: 'https://europeanhybridintelligencenetwork.eu/open-call/',
   deadline: '2026-12-11T23:59:00+01:00',

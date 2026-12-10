@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 const areas = await getCollection('research');
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '') + '/';
 ---
 <BaseLayout title="Research — Micol Gelsi">
   <section class="simple-index">
