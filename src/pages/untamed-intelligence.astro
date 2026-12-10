@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/research-atlas.css';
+
+const base = import.meta.env.BASE_URL;
+const call = {
+  url: 'https://europeanhybridintelligencenetwork.eu/open-call/',
+  deadline: '2026-12-11T23:59:00+01:00',
+};
+const callOpen = Date.now() <= Date.parse(call.deadline);
+const sections = [
+  ['concept', 'RESEARCH QUESTION'],
+  ['democracy', 'DISOBEDIENCE'],
+  ['zones', 'UNTAMED ZONES'],
+  ['method', 'FIELDWORK'],
+  ['archive', 'LIVING ARCHIVE'],
+  ['residency', 'RESIDENCY'],
+];
+---
+<BaseLayout title="UNTAMED INTELLIGENCE — Micol Gelsi">
+  <article class="hyperarchive" id="top">
+    <div class="hyper-top">
+      <span>ARTISTIC RESEARCH / APPLICATIONS &amp; RESIDENCIES</span>
+      <a href={base}>← PORTFOLIO</a>
+      <a href={base + 'otherwise-hyperarchive/'}>HYPERARCHIVIATION STUDIES ↗</a>
+    </div>
+
+    <div class="hyper-applications" aria-label="Residency and open call applications">
+      <span class="hyper-applications-label">APPLICATIONS / OPEN CALLS</span>
+      <div class="hyper-application-items">
+        <div class="hyper-application" data-status={callOpen ? 'ongoing' : 'closed'}>
+          <span class="hyper-status-star" aria-hidden="true">✳</span>
+          <a class="hyper-application-name" href={call.url}>EHIN / CPN BELGRADE / DIRTY LAB RESIDENCY 2027 ↗</a>
+          <span class="hyper-application-status" data-call-status>{callOpen ? 'OPEN CALL' : 'CALL CLOSED'}</span>
+          <time datetime={call.deadline}>11 DEC 2026 · 23:59 CET</time>
+        </div>
+      </div>
+    </div>
+
+    <header class="hyper-hero">
+      <div class="hyper-hero-stars" aria-hidden="true">
+        {'✳★✳✦★✳✦★✳✦★✳'.split('').map((star) => <span>{star}</span>)}
+      </div>
+      <span>WORKING PROPOSAL / EHIN 2027</span>
+      <h1>UNTAMED<br />INTELLIGENCE<span class="hyper-accent">_</span></h1>
+      <p>What room does democracy make for disobedience in a more-than-human city?</p>
+    </header>
+
+    <nav class="hyper-nav" aria-label="Proposal sections">
+      {sections.map(([id, label], index) => <a href={'#' + id}>0{index + 1} {label}</a>)}
+    </nav>
+
+    <section id="concept" class="hyper-section">
+      <span class="hyper-index">01 / RESEARCH QUESTION</span>
+      <div>
+        <h2>Intelligence / <em>between living systems.</em></h2>
+        <p>Untamed Intelligence is an artistic inquiry into intelligence as something that emerges through relations among people, other organisms and the places they inhabit. Spontaneous vegetation, soil, water, informal uses and practices of care change each other over time.</p>
+        <p>How do ownership, land value, public maintenance and access shape which of these relations can take hold? What becomes legible to the institutions governing a place, and what remains difficult to see or classify?</p>
+      </div>
+    </section>
+
+    <section id="democracy" class="hyper-section">
+      <span class="hyper-index">02 / DISOBEDIENCE</span>
+      <div>
+        <h2>Making room / <em>for disobedience.</em></h2>
+        <p>At a time when right-wing governments are gaining ground, the project asks what democratic life depends on when people refuse, contest or renegotiate the rules that govern shared space. What room is there for dissent when access, use and care are already decided elsewhere?</p>
+        <p>Civil disobedience is a human political practice. Alongside it, the research follows how living systems reorganise themselves amid enclosure, clearance and maintenance, and asks what these relations reveal about the limits of governing a place.</p>
+      </div>
+    </section>
+
+    <section id="zones" class="hyper-section">
+      <span class="hyper-index">03 / UNTAMED ZONES</span>
+      <div>
+        <h2>Spaces / <em>in the making.</em></h2>
+        <p>Untamed Zones are proposed as evolving physical and digital spaces for exploring how relations can take shape beyond the uses prescribed for them. In Belgrade, the first step would be to identify a place with a local field practitioner, a researcher and people who know it through everyday use.</p>
+        <p>Which practices of inhabitation and care are already there? What forms of intervention, restraint or withdrawal could make room for their continuation or transformation?</p>
+      </div>
+    </section>
+
+    <section id="method" class="hyper-section">
+      <span class="hyper-index">04 / FIELDWORK</span>
+      <div>
+        <h2>Return / <em>at different times.</em></h2>
+        <p>Fieldwork begins with slow encounters and repeated returns. Walks, conversations and observations of spontaneous growth, water and soil would be developed with local collaborators. With the biocomputing expert, I would ask what changes in the living system can be observed through signals and how those readings relate to situated accounts.</p>
+        <p>Cartographies would emerge through hyperarchiviation as encounters, observations and records begin to relate to one another. Depending on what surfaces, they could follow an eviction, a change in land use or the effects of enclosure across the people, species and places involved.</p>
+      </div>
+    </section>
+
+    <section id="archive" class="hyper-section">
+      <span class="hyper-index">05 / LIVING ARCHIVE</span>
+      <div>
+        <h2>Inputs, outputs / <em>and returns.</em></h2>
+        <p>Building on <a href={base + 'projects/archive-of-the-untamed/'}>Archive of the Untamed</a> and <a href={base + 'projects/the-archive-is-alive/'}>The Archive Is Alive</a>, I want to develop a web platform that changes as new field observations, accounts and environmental traces enter it. Emerging connections can send the research back to a place, a person or a question.</p>
+        <p>The form of the public work remains open. What could become shareable, and when? How might the archive appear in public at different moments as the research develops?</p>
+      </div>
+      <div class="hyper-protocol">
+        <div><span>INPUT</span><p>Encounters, observations and environmental traces.</p></div>
+        <div><span>ARCHIVE</span><p>Time to revisit, connect and interpret what has accumulated.</p></div>
+        <div><span>RETURN</span><p>New questions guide the next visit, conversation or observation.</p></div>
+      </div>
+    </section>
+
+    <section id="residency" class="hyper-section">
+      <span class="hyper-index">06 / EHIN RESIDENCY</span>
+      <div>
+        <h2>Belgrade / <em>working rhythm.</em></h2>
+        <div class="hyper-genealogy">
+          <div class="hyper-genealogy-item">
+            <span>FEB–SEP 2027</span>
+            <div><h3>Field research at CPN</h3><p>Choose the site with local collaborators, develop a shared observation protocol, return at different moments and open up the process through the first Open Dirty Lab.</p></div>
+          </div>
+          <div class="hyper-genealogy-item">
+            <span>OCT 2027–JAN 2028</span>
+            <div><h3>Co-production with an EHIN partner</h3><p>Work through the material gathered on site, develop a second Open Dirty Lab and determine with collaborators what form the work can take in an exhibition.</p></div>
+          </div>
+        </div>
+        <a class="hyper-external" href={call.url}>EHIN OFFICIAL OPEN CALL ↗</a>
+      </div>
+    </section>
+
+    <footer class="hyper-footer">
+      <span>UNTAMED INTELLIGENCE / WORKING PROPOSAL</span>
+      <a href="#top">BACK TO TOP ↑</a>
+    </footer>
+  </article>
+</BaseLayout>
+
+<script>
+  const status = document.querySelector<HTMLElement>('[data-call-status]');
+  const application = status?.closest<HTMLElement>('.hyper-application');
+  const deadline = application?.querySelector('time')?.dateTime;
+
+  if (status && application && deadline) {
+    const open = Date.now() <= Date.parse(deadline);
+    status.textContent = open ? 'OPEN CALL' : 'CALL CLOSED';
+    application.dataset.status = open ? 'ongoing' : 'closed';
+  }
+</script>

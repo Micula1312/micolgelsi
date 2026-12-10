@@ -2,10 +2,17 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 const areas = await getCollection('research');
+const base = import.meta.env.BASE_URL;
 ---
 <BaseLayout title="Research — Micol Gelsi">
   <section class="simple-index">
     <h1>Research</h1>
+    <nav aria-label="Artistic research projects">
+      <ul>
+        <li><a href={base + 'otherwise-hyperarchive/'}>Hyperarchiviation Studies</a></li>
+        <li><a href={base + 'untamed-intelligence/'}>Untamed Intelligence</a></li>
+      </ul>
+    </nav>
     {areas.map((area) => (
       <article class="research-row">
         <strong>{area.data.title}</strong>
