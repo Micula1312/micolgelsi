@@ -1,5 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 
 const base=import.meta.env.BASE_URL;
 const withBase=(src='')=>{const value=String(src||'');if(!value.startsWith('/')||value.startsWith('//')||value.startsWith(base))return value;return `${base}${value.replace(/^\/+/, '')}`;};
@@ -20,7 +22,7 @@ const hrefFor=(entry)=>entry.collection==='projects'?`${base}projects/${entry.id
 const galleryFor=(entry)=>textList(entry?.data?.gallery);const videosFor=(entry)=>textList(entry?.data?.videos);const unifiedMediaFor=(entry)=>textList(entry?.data?.media);const momentsFor=(entry)=>asArray(entry?.data?.moments).filter(m=>m&&typeof m==='object');
 const mediaFor=(entry)=>unifiedMediaFor(entry).length?unifiedMediaFor(entry):[...galleryFor(entry),...videosFor(entry)];
 
-const isVideo=(src='')=>/\.(mp4|webm|mov|m4v|ogv)(?:$|\?)/i.test(String(src||''));const momentMedia=(moment)=>withBase(textList(moment?.gallery)[0]||moment?.media||'');
+const isVideo=(src='')=>/\.(mp4|webm|mov|m4v|ogv)(?:$|\?)/i.test(String(src||''));const momentMedia=(moment)=>[...textList(moment?.gallery),moment?.media].map(withBase).find(src=>src&&!isVideo(src)&&publicMediaExists(src))||'';
 const projectImages=(entry)=>{
   const images=new Map();
   const add=(value,label)=>{
@@ -41,10 +43,19 @@ const projectImages=(entry)=>{
 const projectImageLibrary=Object.fromEntries(pool.map(entry=>[
   `${entry.collection}:${entry.id}`,Object.fromEntries(projectImages(entry))
 ]));
+const publicMediaExists=(src)=>{
+  if(!src.startsWith(base)||src.startsWith('//')) return true;
+  try {
+    const pathname=decodeURIComponent(src.slice(base.length).split(/[?#]/,1)[0]);
+    return existsSync(resolve('public',pathname));
+  } catch {
+    return false;
+  }
+};
 const coverCandidates=(entry)=>[...new Set([
   ...[entry.data.cover,entry.data.avatar].map(withBase),
   ...projectImages(entry).keys()
-].filter(src=>src&&!isVideo(src)))];
+].filter(src=>src&&!isVideo(src)))].sort((a,b)=>Number(publicMediaExists(b))-Number(publicMediaExists(a)));
 ---
 <!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Micol Gelsi — Selected Portfolio</title>
 <style>
@@ -52,49 +63,7 @@ const coverCandidates=(entry)=>[...new Set([
 .index-page{padding-top:18mm;padding-bottom:17mm;display:grid;grid-template-rows:auto 1fr;gap:7mm}.index-head{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid var(--line);padding-bottom:4mm}.index-head h2{font:800 28px/.9 var(--mono);margin:0;text-transform:uppercase}.index-head h2::before{content:'./';color:var(--signal);font-size:.72em;margin-right:1.5mm}.index-head em{font:italic 14px var(--serif);color:var(--pink)}.index-list{display:flex;flex-direction:column}.index-entry{display:grid;grid-template-columns:18mm 1fr;gap:5mm;align-items:center;min-height:24mm;padding:3.5mm 1mm;border-bottom:1px solid var(--line);text-decoration:none!important;color:var(--signal)!important}.index-entry:first-child{border-top:1px solid var(--line)}.index-pages{font:700 8px/1 var(--mono);color:var(--muted)}.index-title{font:800 17px/.95 var(--mono);text-transform:uppercase;color:var(--signal)!important;text-decoration:none!important}
 .project-set.is-hidden{display:none}.project-overview{display:grid;grid-template-rows:auto 1fr auto;gap:5mm;padding-top:18mm;padding-bottom:16mm}.project-head{display:flex;justify-content:space-between;align-items:end}.project-title{margin:0;font:800 30px/.88 var(--mono);text-transform:uppercase}.project-kicker{font:8px/1.35 var(--mono);text-align:right;text-transform:uppercase;color:var(--muted)}.project-main{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(58mm,.7fr);gap:7mm;min-height:0;overflow:hidden}.visual{min-height:0;height:100%;overflow:hidden;border:1px solid var(--line)}.visual img,.visual video{width:100%;height:100%;object-fit:cover}.project-copy{display:flex;flex-direction:column;border-left:1px solid var(--line);padding-left:6mm;min-height:0;overflow:hidden}.summary{font-size:12px;line-height:1.36}.facts{margin-top:auto}.fact{display:grid;grid-template-columns:25mm 1fr;gap:3mm;padding:2.2mm 0;border-top:1px solid var(--line);font-size:9px}.fact b{font:7px var(--mono);text-transform:uppercase;color:var(--muted)}.project-foot{display:flex;justify-content:space-between;font:8px var(--mono);text-transform:uppercase}.project-foot a{color:var(--signal);text-decoration:none}.page-no{color:var(--pink)}
 .visual-page{padding-top:17mm;padding-bottom:16mm;display:grid;grid-template-rows:auto 1fr;gap:4mm}.visual-head{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid var(--fg);padding-bottom:3mm}.visual-head h3{margin:0;font:800 22px/.9 var(--mono);text-transform:uppercase}.visual-head em{font:italic 13px var(--serif);color:var(--pink)}.visual-layout{min-height:0;overflow:visible;display:grid;grid-template-columns:minmax(0,1fr) 62mm;gap:5mm}.visual-layout.gallery-only{grid-template-columns:1fr}.media-mosaic{height:100%;min-height:0;position:relative;overflow:visible}.media-tile{position:relative;min-height:0}.media-tile img,.media-tile video{display:block;width:100%;height:auto;object-fit:contain;pointer-events:none}.media-mosaic.count-1 .media-tile{width:100%;height:100%}.media-mosaic.count-1 .media-tile img,.media-mosaic.count-1 .media-tile video{height:100%;max-height:142mm;object-position:left top}.media-mosaic.count-2,.media-mosaic.count-3{display:flex;gap:1.2mm;align-items:flex-start}.media-mosaic.count-2 .media-tile{width:50%}.media-mosaic.count-3 .media-tile{width:33.333%}.media-mosaic.count-2 .media-tile img,.media-mosaic.count-2 .media-tile video{max-height:142mm}.media-mosaic.count-3 .media-tile img,.media-mosaic.count-3 .media-tile video{max-height:125mm}.media-mosaic.count-4{display:block;position:relative;width:100%;height:100%;overflow:visible}.media-mosaic.count-4 .media-tile{position:absolute;width:43%;max-width:none;z-index:1}.media-mosaic.count-4 .media-tile img,.media-mosaic.count-4 .media-tile video{width:100%;max-height:88mm;object-fit:contain;object-position:left top}.media-mosaic.count-4 .media-tile:nth-child(1){left:-5%;top:-2%;width:47%;z-index:2}.media-mosaic.count-4 .media-tile:nth-child(2){left:39%;top:-5%;width:36%;z-index:4}.media-mosaic.count-4 .media-tile:nth-child(3){left:72%;top:-1%;width:42%;z-index:3}.media-mosaic.count-4 .media-tile:nth-child(4){left:-9%;top:35%;width:35%;z-index:5}.media-mosaic.count-4 .media-tile:nth-child(5){left:28%;top:33%;width:38%;z-index:6}.media-mosaic.count-4 .media-tile:nth-child(6){left:77%;top:35%;width:34%;z-index:7}.media-mosaic.count-4 .media-tile:nth-child(7){left:-7%;top:67%;width:48%;z-index:8}.media-mosaic.count-4 .media-tile:nth-child(8){left:42%;top:66%;width:39%;z-index:9}.media-mosaic.has-custom-layout{display:block!important;position:relative!important}.media-mosaic.has-custom-layout .media-tile{position:absolute!important;max-width:none!important;height:auto!important}.media-mosaic.has-custom-layout .media-tile img,.media-mosaic.has-custom-layout .media-tile video{width:100%;height:auto;max-height:none;object-fit:contain}
-:global(body.grid-mode) #projectPages .media-mosaic,
-:global(body.grid-mode) #projectPages .media-mosaic:global(.has-custom-layout) {
-  display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-rows: minmax(0, 1fr);
-  gap: 2mm;
-  align-items: stretch;
-  overflow: hidden !important;
-  height: 100% !important;
-}
-:global(body.grid-mode) #projectPages .media-mosaic > :global(.media-tile) {
-  position: relative !important;
-  inset: auto !important;
-  width: auto !important;
-  height: 100% !important;
-  min-width: 0;
-  min-height: 0;
-  max-width: none !important;
-  z-index: auto !important;
-  overflow: hidden;
-  background: #050505;
-}
-:global(body.grid-mode) #projectPages .media-mosaic > :global(.media-tile img),
-:global(body.grid-mode) #projectPages .media-mosaic > :global(.media-tile video) {
-  display: block;
-  width: 100% !important;
-  height: 100% !important;
-  max-height: none !important;
-  object-fit: contain !important;
-  object-position: center !important;
-}
-:global(body.grid-mode) #projectPages .media-mosaic:has(> :global(.media-tile:only-child)) {
-  grid-template-columns: minmax(0, 1fr);
-}
-:global(body.grid-mode) #projectPages .media-mosaic:has(> :global(.media-tile:nth-child(2):last-child)) {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-:global(body.grid-mode) #projectPages .media-mosaic:has(> :global(.media-tile:nth-child(7))) {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-:global(body.grid-mode) #projectPages .media-mosaic :global(.resize-handle) {
-  display: none !important;
-}
+
 :global(.media-tile .media-label){position:absolute;left:1mm;bottom:1mm;background:#050505;padding:.8mm 1mm;font:5.5px var(--mono);border:1px solid var(--line);z-index:10}.media-label.video{color:var(--signal)}.resize-handle{display:none;position:absolute;right:-5px;bottom:-5px;width:13px;height:13px;background:var(--pink);border:1px solid #000;z-index:40;cursor:nwse-resize}.layout-editing .media-mosaic{outline:1px dashed color-mix(in srgb,var(--signal) 60%,transparent);outline-offset:2px}.layout-editing .media-tile{cursor:move;user-select:none;touch-action:none}.layout-editing .media-tile:hover{outline:1px solid var(--signal)}.layout-editing .resize-handle{display:block}.layout-editing .visual-page{overflow:hidden}.layout-editing .media-mosaic.drop-target::after{content:'DROP IMAGE HERE';position:absolute;inset:0;z-index:100;display:grid;place-items:center;background:rgba(5,5,5,.72);border:2px dashed var(--signal);color:var(--signal);font:800 18px var(--mono);pointer-events:none}.moments-list{position:relative;z-index:20;border-left:1px solid var(--line);padding-left:4mm;min-height:0;overflow:hidden;background:var(--bg)}.moments-list h4{margin:0 0 3mm;font:italic 14px var(--serif);color:var(--signal)}.moment-row{padding:2mm 0;border-top:1px solid var(--line)}.moment-date{font:6px var(--mono);color:var(--pink)}.moment-title{display:block;margin-top:.8mm;font:800 8px var(--mono);text-transform:uppercase}.moment-meta{font:6px var(--mono);color:var(--muted)}.visual-empty{display:grid;place-items:center;height:100%;font:10px var(--mono);color:var(--muted)}
 .hidden-panel{position:fixed;z-index:58;right:12px;top:56px;width:360px;max-height:calc(100vh - 92px);overflow:auto;background:#050505;border:1px solid var(--line);padding:11px;display:none}.hidden-panel.open{display:block}.toggle-row{display:grid;grid-template-columns:auto 1fr;gap:8px;padding:6px 0;border-top:1px solid #222;font:9px var(--mono)}
 @page{size:A4 landscape;margin:0}@media print{html,body{background:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}.toolbar,.hint,.hidden-panel,.resize-handle{display:none!important}.book{width:auto;margin:0}.page{width:297mm;height:210mm;min-height:210mm;max-height:210mm;margin:0;box-shadow:none}.index-entry,.index-title{color:var(--signal)!important;text-decoration:none!important}.layout-editing .media-mosaic{outline:none}}
@@ -128,6 +97,60 @@ const coverCandidates=(entry)=>[...new Set([
   height: 100%;
   object-fit: contain;
 } .media-tile .tile-actions{display:none;position:absolute;top:0;right:0;z-index:45;gap:2px}.layout-editing .media-tile .tile-actions{display:flex}.add-project-image{margin-left:auto;color:var(--signal);border-color:var(--signal)}.tile-actions button{padding:5px;background:#050505;color:var(--signal);border:1px solid var(--signal)}
+</style>
+<style is:global>
+body.grid-mode #projectPages .media-mosaic,
+body.grid-mode #projectPages .media-mosaic.has-custom-layout {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 2mm;
+  align-items: stretch;
+  overflow: hidden !important;
+  height: 100% !important;
+}
+body.grid-mode #projectPages .media-mosaic > .media-tile {
+  display: grid !important;
+  grid-template-rows: minmax(0, 1fr) auto;
+  position: relative !important;
+  inset: auto !important;
+  width: auto !important;
+  height: 100% !important;
+  min-width: 0;
+  min-height: 0;
+  max-width: none !important;
+  z-index: auto !important;
+  overflow: hidden;
+  background: #050505;
+}
+body.grid-mode #projectPages .media-mosaic > .media-tile img,
+body.grid-mode #projectPages .media-mosaic > .media-tile video {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+body.grid-mode #projectPages .media-mosaic:has(> .media-tile:only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+body.grid-mode #projectPages .media-mosaic:has(> .media-tile:nth-child(2):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+body.grid-mode #projectPages .media-mosaic:has(> .media-tile:nth-child(7)) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+body.grid-mode #projectPages .media-mosaic .resize-handle {
+  display: none !important;
+} 
+body.grid-mode #projectPages .media-mosaic > .media-tile > .media-label {
+  position: static;
+  justify-self: start;
+  margin-top: 1mm;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
 </style></head><body>
 <div class="media-picker" id="mediaPicker"><div class="media-picker-head"><strong>SELECT IMAGE FROM PORTFOLIO</strong><button id="closePicker" type="button">CLOSE ×</button></div><p id="pickerHelp" style="font:11px Helvetica,Arial,sans-serif"></p><div class="media-picker-grid" id="mediaPickerGrid"></div></div><div class="toolbar"><button id="gridBtn">GRID</button><button id="editBtn">EDIT LAYOUT</button><button id="selectBtn">SELECT ITEMS</button><button id="resetLayoutBtn">RESET LAYOUT</button><button id="resetBtn">DEFAULT 5</button><button id="printBtn">PRINT / SAVE PDF</button></div><div class="hint" id="hint">4–8 media use a loose overlapping archive layout.</div><div class="hidden-panel" id="hiddenPanel"><div id="toggleList"></div></div><main class="book"><section class="page cover-page"><div class="cover-left"><h1 class="cover-title">Micol<br/><span class="pink">Gelsi</span></h1><p class="cover-sub">MULTIMEDIA ARTIST AND RESEARCHER. PUBLIC + DIGITAL SPACES / WEB ARCHIVES / SITE-SPECIFICITY / PARTICIPATION / LOW-TECH SYSTEMS.</p></div><div class="cover-right"><div class="star">✦</div><div class="signal-word">the archive is alive</div><div class="cover-meta">ART / RESEARCH / WEB<br/>SELECTED PORTFOLIO</div></div></section><section class="page index-page"><div class="index-head"><h2>Selected Projects</h2><em>chronology / selected works</em></div><div class="index-list" id="indexList"></div></section><div id="projectPages">
 {pool.map(entry=>{const [cover,...fallbacks]=coverCandidates(entry),href=hrefFor(entry),year=entry.data.year||'',type=entry.data.displayType||entry.collection.replace(/s$/,''),itemKind=entry.collection==='works'?'work':'project',collectionKind=entry.collection==='exhibitions'?'exhibition':itemKind;const facts=[['Type',type],['Year',String(year)],['Medium',safeJoin(entry.data.medium)],['Research areas',safeJoin(entry.data.researchAreas)],['With',safeJoin(entry.data.collaborators)]].filter(([,v])=>v);const moments=momentsFor(entry).filter(m=>m.title);const momentVisuals=moments.map(m=>({src:momentMedia(m),label:String(m.title||''),href:String(m.href||'')})).filter(m=>m.src&&!isVideo(m.src)).slice(0,8);const galleryVisuals=mediaFor(entry).map(src=>withBase(src)).filter(src=>src&&!isVideo(src)).slice(0,8).map((src,i)=>({src,label:`Image ${i+1}`,href:''}));const visuals=(momentVisuals.length?momentVisuals:galleryVisuals).slice(0,8);const layoutKey=`${entry.collection}:${entry.id}`;return <div class="project-set" data-id={layoutKey} data-kind={itemKind} data-collection-kind={collectionKind} data-title={entry.data.title} data-year={year} data-type={type}><section class="page project-overview" id={`work-${entry.collection}-${entry.id}`}><header class="project-head"><h2 class="project-title">{entry.data.title}</h2><div class="project-kicker">{type}<br/>{year}</div></header><div class="project-main"><div class="visual">{cover?<img src={cover} alt="" data-cover-fallbacks={JSON.stringify(fallbacks)}/>:null}</div><div class="project-copy"><p class="summary">{entry.data.summary}</p><div class="facts">{facts.map(([l,v])=><div class="fact"><b>{l}</b><span>{v}</span></div>)}</div></div></div><footer class="project-foot"><a href={href}>FULL PROJECT ONLINE ↗</a><div class="page-no overview-no">--</div></footer></section><section class="page visual-page" data-layout-key={layoutKey}><div class="visual-head"><h3>{entry.data.title}</h3><em>{moments.length?'moments / traces':'gallery / images'}</em></div><div class={`visual-layout ${moments.length?'':'gallery-only'}`}>{visuals.length?<div class={`media-mosaic count-${Math.min(visuals.length,4)}`}>{visuals.map((v,i)=><div class="media-tile" data-tile-id={`base-${i}`}><img src={v.src} alt=""/><span class="media-label">{v.label}</span><i class="resize-handle"></i></div>)}</div>:<div class="media-mosaic count-1"></div>}{moments.length>0&&<aside class="moments-list"><h4>moments</h4>{moments.slice(0,6).map(m=><div class="moment-row"><span class="moment-date">{m.date||year}</span><strong class="moment-title">{m.title}</strong><span class="moment-meta">{[m.location,m.type].filter(Boolean).join(' / ')}</span></div>)}</aside>}</div></section></div>})}</div><section class="page closing-page"><div class="closing-inner"><h2 class="closing-title">Keep in touch <span class="closing-mark">✦</span></h2><a class="closing-email" href="mailto:micolg@gmail.com">micolg@gmail.com</a><p class="closing-thanks">grazie per l’attenzione!</p></div></section></main>
