@@ -107,7 +107,22 @@ const coverCandidates=(entry)=>[...new Set([
   object-fit: contain;
 }
 @media print {
-  #mediaPicker { display: none !important; }
+  body button,
+  .toolbar,
+  .hint,
+  .hidden-panel,
+  .resize-handle,
+  .tile-actions,
+  .add-project-image,
+  #mediaPicker {
+    display: none !important;
+  }
+  .layout-editing .media-mosaic {
+    outline: none !important;
+  }
+  .layout-editing .media-mosaic.drop-target::after {
+    content: none !important;
+  }
 }
 </style>
 <style is:global>
