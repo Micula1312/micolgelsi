@@ -44,7 +44,7 @@ const labStars=labProjects.map((project,index)=>({
   <div class="institutional-main" id="institutional-projects">
     <div class="institutional-main-heading">
       <span data-institutional-heading>ARTISTIC PRACTICE</span>
-      <div class="institutional-filters" aria-label="Archive filters"><button type="button" data-graphics-kaos aria-pressed="false" aria-controls="graphics-gallery" title="Scatter the gallery; click again to return to the grid" hidden>KAOS ↗</button><label>Type <select data-institutional-type aria-label="Filter by type"><option value="">All types</option></select></label><button type="button" data-institutional-search-toggle aria-expanded="false" aria-controls="institutional-search-panel">⌕ Search</button></div>
+      <div class="institutional-filters" aria-label="Archive filters"><button type="button" data-graphics-kaos aria-pressed="false" aria-controls="graphics-gallery" title="Scatter the gallery; click again to return to the grid" hidden>KAOS ↗</button><details class="institutional-type-filter" data-institutional-type-filter><summary><span class="institutional-type-prefix">Type</span> <span data-institutional-type-label>All types</span></summary><div class="institutional-type-options" data-institutional-type-options role="group" aria-label="Project types"></div></details><button type="button" data-institutional-search-toggle aria-expanded="false" aria-controls="institutional-search-panel">⌕ Search</button></div>
     </div>
     <div class="institutional-search-panel" id="institutional-search-panel" data-institutional-search-panel hidden><input type="search" data-institutional-search placeholder="Search title, type, #tag…" aria-label="Search projects" /><div data-institutional-tags class="institutional-tag-suggestions"></div></div><p class="institutional-archive-description" data-institutional-description></p><p data-institutional-empty hidden>No matching projects.</p>
     <div class="institutional-entries" id="graphics-gallery" data-institutional-entries>
@@ -113,7 +113,11 @@ const labStars=labProjects.map((project,index)=>({
   const description=archive.querySelector('[data-institutional-description]');
   const descriptions=JSON.parse(archive.dataset.archiveDescriptions||'{}');
   const names={art:'ARTISTIC PRACTICE',web:'WEB DEVELOPMENT',lab:'LAB',graphics:'GRAPHICS'};
-  const typeSelect=archive.querySelector('[data-institutional-type]');
+  const typeFilter=archive.querySelector('[data-institutional-type-filter]');
+  const typeLabel=typeFilter.querySelector('[data-institutional-type-label]');
+  const typeOptions=typeFilter.querySelector('[data-institutional-type-options]');
+  const typeTrigger=typeFilter.querySelector('summary');
+  let selectedType='';
   const searchToggle=archive.querySelector('[data-institutional-search-toggle]');
   const searchPanel=archive.querySelector('[data-institutional-search-panel]');
   const searchInput=archive.querySelector('[data-institutional-search]');
@@ -125,7 +129,24 @@ const labStars=labProjects.map((project,index)=>({
   const inCategory=()=>entries.filter(e=>e.dataset.institutionalCategory===category);
   const refreshOptions=()=>{
     const types=[...new Set(inCategory().map(e=>e.dataset.institutionalContext?.trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
-    typeSelect.replaceChildren(new Option('All types',''),...types.map(t=>new Option(t,t)));
+    selectedType='';
+    typeLabel.textContent='All types';
+    typeFilter.open=false;
+    typeOptions.replaceChildren(...['',...types].map(type=>{
+      const option=document.createElement('button');
+      option.type='button';
+      option.textContent=type||'All types';
+      option.setAttribute('aria-pressed',String(!type));
+      option.addEventListener('click',()=>{
+        selectedType=type;
+        typeLabel.textContent=type||'All types';
+        typeOptions.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button===option)));
+        typeFilter.open=false;
+        typeTrigger.focus({preventScroll:true});
+        apply();
+      });
+      return option;
+    }));
     const tags=[...new Set(inCategory().flatMap(getTags))].sort((a,b)=>a.localeCompare(b));
     tagsHost.replaceChildren(...tags.map(tag=>{const button=document.createElement('button');button.type='button';button.textContent='#'+tag;button.addEventListener('click',()=>{searchInput.value=tag;apply();});return button;}));
   };
@@ -137,7 +158,7 @@ const labStars=labProjects.map((project,index)=>({
     container.classList.toggle('is-lab-windows',category==='lab');
     if(description){description.textContent=descriptions[category]||'';description.hidden=!descriptions[category];}
     const query=searchInput.value.trim().replace(/^#/,'').toLocaleLowerCase();
-    const type=typeSelect.value;
+    const type=selectedType;
     const visible=inCategory().filter(e=>!type||e.dataset.institutionalContext===type).filter(e=>!query||[e.querySelector('h2')?.textContent,e.querySelector('.institutional-entry-info p')?.textContent,e.dataset.institutionalContext,...getTags(e)].join(' ').toLocaleLowerCase().includes(query));
     if(category!=='graphics')visible.sort((a,b)=>(b.dataset.institutionalYear||'').localeCompare(a.dataset.institutionalYear||''));
     entries.forEach(e=>{e.hidden=!visible.includes(e);});
@@ -147,7 +168,10 @@ const labStars=labProjects.map((project,index)=>({
     if(animate&&category!=='graphics'&&category!=='lab'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(()=>visible.forEach(e=>{const old=before.get(e);if(!old)return;const next=e.getBoundingClientRect(),dx=old.left-next.left,dy=old.top-next.top;if(Math.abs(dx)+Math.abs(dy)>2)e.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'translate(0,0)'}],{duration:420,easing:'cubic-bezier(.22,.61,.36,1)'});}));
   };
   sections.forEach(b=>b.addEventListener('click',()=>{category=b.dataset.institutionalSection;searchInput.value='';refreshOptions();apply();main.scrollTop=0;}));
-  typeSelect.addEventListener('change',()=>apply());
+  document.addEventListener('pointerdown',event=>{if(typeFilter.open&&!typeFilter.contains(event.target))typeFilter.open=false;});
+  typeFilter.addEventListener('keydown',event=>{if(event.key==='Escape'&&typeFilter.open){event.preventDefault();typeFilter.open=false;typeTrigger.focus({preventScroll:true});}});
+  typeFilter.addEventListener('focusout',event=>{if(!typeFilter.contains(event.relatedTarget)&&event.relatedTarget)typeFilter.open=false;});
+  window.addEventListener('portfolio-mode-change',()=>{typeFilter.open=false;});
   searchInput.addEventListener('input',()=>apply());
   searchToggle.addEventListener('click',()=>{searchPanel.hidden=!searchPanel.hidden;searchToggle.setAttribute('aria-expanded',String(!searchPanel.hidden));if(!searchPanel.hidden)searchInput.focus();else{searchInput.value='';apply();}});
   refreshOptions();apply(false);

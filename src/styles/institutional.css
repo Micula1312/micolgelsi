@@ -1726,3 +1726,56 @@ html[data-portfolio-mode="institutional"] body:not([data-project-detail="true"])
   object-fit:contain!important;object-position:center top!important;
  }
 }
+
+
+/* Compact institutional type menu: replace the native iOS picker with a
+   keyboard-accessible disclosure so complete taxonomy labels stay on one line. */
+html[data-portfolio-mode="institutional"] .institutional-filters{
+ position:relative;min-width:0;
+}
+html[data-portfolio-mode="institutional"] .institutional-filters .institutional-type-filter{
+ min-width:0;max-width:100%;
+}
+html[data-portfolio-mode="institutional"] .institutional-filters .institutional-type-filter summary{
+ display:flex;align-items:center;gap:6px;min-height:36px;max-width:100%;
+ list-style:none;cursor:pointer;white-space:nowrap;
+ font:400 12px/1.3 Helvetica,Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;
+ color:#171717!important;
+}
+html[data-portfolio-mode="institutional"] .institutional-filters .institutional-type-filter summary::-webkit-details-marker{display:none}
+html[data-portfolio-mode="institutional"] .institutional-filters .institutional-type-filter summary::marker{content:""}
+html[data-portfolio-mode="institutional"] .institutional-filters .institutional-type-filter summary::after{
+ content:"▾";font:400 11px/1 Helvetica,Arial,sans-serif!important;
+}
+html[data-portfolio-mode="institutional"] .institutional-filters .institutional-type-filter[open] summary::after{content:"▴"}
+html[data-portfolio-mode="institutional"] .institutional-filters .institutional-type-filter summary span{
+ font:inherit!important;letter-spacing:0!important;text-transform:none!important;white-space:nowrap;
+}
+html[data-portfolio-mode="institutional"] .institutional-filters .institutional-type-filter summary [data-institutional-type-label]{
+ overflow:hidden;text-overflow:ellipsis;max-width:160px;
+}
+html[data-portfolio-mode="institutional"] .institutional-filters .institutional-type-options{
+ position:absolute;z-index:200;right:0;top:100%;margin-top:4px;
+ box-sizing:border-box;width:max-content;min-width:220px;max-width:calc(100vw - 32px);
+ max-height:min(65vh,420px);overflow:auto;
+ padding:4px 0;background:#f7f7f5!important;border:1px solid #d5d5d2!important;
+ box-shadow:0 6px 20px #00000012;
+}
+html[data-portfolio-mode="institutional"] .institutional-filters .institutional-type-filter:not([open]) .institutional-type-options{display:none!important}
+html[data-portfolio-mode="institutional"] .institutional-filters .institutional-type-options button{
+ display:flex!important;align-items:center;width:100%;min-height:36px;
+ box-sizing:border-box;padding:6px 12px!important;gap:9px;
+ font:400 13px/1.3 Helvetica,Arial,sans-serif!important;
+ letter-spacing:0!important;text-transform:none!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;hyphens:none!important;
+ color:#171717!important;text-align:left;background:transparent!important;
+}
+html[data-portfolio-mode="institutional"] .institutional-filters .institutional-type-options button::before{
+ content:"";display:inline-block;width:12px;flex:none;font:400 12px/1 Helvetica,Arial,sans-serif!important;
+}
+html[data-portfolio-mode="institutional"] .institutional-filters .institutional-type-options button[aria-pressed="true"]::before{content:"✓"}
+html[data-portfolio-mode="institutional"] .institutional-filters .institutional-type-options button[aria-pressed="true"]{font-weight:600!important}
+html[data-portfolio-mode="institutional"] .institutional-filters .institutional-type-options button:is(:hover,:focus-visible){background:#e8e8e6!important}
+@media(max-width:760px){
+ html[data-portfolio-mode="institutional"] .institutional-main-heading{flex-wrap:wrap}
+ html[data-portfolio-mode="institutional"] .institutional-filters .institutional-type-options button{min-height:36px}
+}
