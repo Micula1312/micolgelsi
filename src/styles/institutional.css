@@ -416,7 +416,7 @@ html[data-portfolio-mode="institutional"] .institutional-project-info .project-f
  gap:12px!important;border:0!important;padding:3px 0!important;
 }
 html[data-portfolio-mode="institutional"] .institutional-project-info .project-facts span{
- font:400 10px/1.5 var(--institutional-mono)!important;color:#666!important;
+ font:400 10px/1.5 Helvetica,Arial,sans-serif!important;color:#666!important;
 }
 html[data-portfolio-mode="institutional"] .institutional-project-info :is(.project-moments,.project-links,.related){margin-top:14px!important}
 @media(max-width:760px){
@@ -514,7 +514,7 @@ html[data-portfolio-mode="institutional"] body:has(.institutional-project-layout
  --signal:#111!important;--fg:#111!important;--muted:#666!important;
  --copy-accent:#111!important;--pink:#111!important;
  color:#111!important;text-shadow:none!important;filter:none!important;
- font-family:"IBM Plex Mono",monospace!important;
+ font-family:Helvetica,Arial,sans-serif!important;
  font-style:normal!important;font-variant:normal!important;
  letter-spacing:0!important;text-transform:none!important;
  background-color:transparent!important;
@@ -845,7 +845,7 @@ html[data-portfolio-mode="institutional"] body[data-project-detail="true"] .inst
  margin:0!important;padding:0 0 20px!important;border:0!important;min-width:0!important;
 }
 html[data-portfolio-mode="institutional"] body[data-project-detail="true"] .institutional-moment-media figcaption{
- font:400 10px/1.5 "IBM Plex Mono",monospace!important;color:#666!important;
+ font:400 10px/1.5 Helvetica,Arial,sans-serif!important;color:#666!important;
  padding:0 0 10px!important;margin:0!important;
 }
 html[data-portfolio-mode="institutional"] body[data-project-detail="true"] .institutional-project-media .institutional-moment-media .moment-gallery{
