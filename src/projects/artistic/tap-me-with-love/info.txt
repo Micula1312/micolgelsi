@@ -1,0 +1,29 @@
+TITLE: TAP ME w/love
+AUTHOR: Micol Gelsi
+START: 2026-12
+END: 2026-12
+STATUS: completed
+TYPE: interactive sculpture / net art
+MEDIUM: 3D printing, NFC, browser-based art
+RESEARCH: generative-archives, bodies-affects, technology-digitalization, materia-technology, auto-programmazione
+COLLABORATORS: Fika Stellare
+CREDITS: Concept and development: Micol Gelsi
+In collaboration with Fika Stellare
+AVATAR: media/ornament.webp
+COVER: media/ornament.webp
+MAIN LINK: https://thearchiveoftheuntamed.xyz/ice-ball/
+EXCERPT: A small souvenir from 2026. A limited edition of NFC-enabled Christmas ornaments hides a browser-based archive of political fragments within a familiar, playful object.
+DESCRIPTION: TAP ME w/love (2026) is an interactive sculpture, 3D-printed in a limited edition of 20 objects + 1 for IUNO, made in collaboration with Fika Stellare.
+
+Conceived as a small Christmas souvenir, each object contains an NFC tag that opens a digital portal. A simple gesture of proximity leads to a fragment of a living archive: data, images, questions and references connected to political and social events in Italy in 2026.
+
+The ordinary ornament becomes an affective interface between physical space and networked information. What happens when a festive ritual encounters the uncomfortable information that circulates around us? Can a playful object generate unexpected moments of attention, discussion and collective memory?
+
+*With love and a fuse.*
+
+**[★ TAP TO EXPLORE THE PORTAL](https://thearchiveoftheuntamed.xyz/ice-ball/)**
+
+LINKS:
+https://thearchiveoftheuntamed.xyz/ice-ball/
+HOMEPAGE: true
+

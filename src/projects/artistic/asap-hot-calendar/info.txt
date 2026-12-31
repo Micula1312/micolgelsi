@@ -1,0 +1,32 @@
+TITLE: ASAP HOT CALENDAR 2027
+AUTHOR: ASAP
+START: 2026-12
+END: 2026-12
+STATUS: completed
+TYPE: DIY publishing / creative coding
+MEDIUM: photographic calendar, printed matter, web-based editor
+RESEARCH: eco-feminism, bodies-affects, technology-digitalization, auto-programmazione
+COLLABORATORS: ASAP, Erica Valle
+CREDITS: Calendar concept and production: ASAP
+Custom layout software and development: Micol Gelsi
+PHOTO CREDITS: Erica Valle
+AVATAR: media/cover.jpg
+COVER: media/cover.jpg
+MAIN LINK: https://micula1312.github.io/asap-rat-tool/calendar/editor/
+EXCERPT: WORK HARD / POSE HARDER. A self-funded photographic calendar by ASAP, made with a custom browser-based layout and print-export tool developed by Micol Gelsi.
+DESCRIPTION: WORK HARD / POSE HARDER — ASAP HOT CALENDAR 2027 is a self-published photographic calendar produced by ASAP in December 2026, with photographs by Erica Valle.
+
+Between the calendar as a familiar commercial object and the irony of self-produced imagery, the project plays with the relationships between bodies, labour, pleasure and collective self-financing.
+
+For the calendar I developed a browser-based publishing tool, allowing the collective to compose the twelve months, arrange images, text and graphic elements, and export the layouts for printing. The tool turns the production process itself into an experiment in digital DIY and autonomous publishing.
+
+**[★ OPEN THE CALENDAR EDITOR](https://micula1312.github.io/asap-rat-tool/calendar/editor/)**
+
+The editor is available online to experiment with and make your own calendar.
+
+LINKS:
+https://micula1312.github.io/asap-rat-tool/calendar/editor/
+https://micula1312.github.io/asap-rat-tool/calendar/project/
+https://github.com/Micula1312/asap-rat-tool
+HOMEPAGE: true
+
